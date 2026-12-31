@@ -1,4 +1,4 @@
-# Atlify Labs
+# Atlify
 
 > **The interconnected OS for humans.** Calm, open-source software written in Rust for E-Ink phones, fast native desktops, mobile devices, and always-on home nodes over [Iroh](https://www.iroh.computer/).
 
