@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Atlify Labs exists to build calm, honest, human-first software. Everyone participating in our repositories, issues, pull requests, and discussions agrees to uphold a respectful, constructive community.
+Atlify exists to build calm, honest, human-first software. Everyone participating in our repositories, issues, pull requests, and discussions agrees to uphold a respectful, constructive community.
 
 ## Expected Behavior
 

@@ -1,6 +1,6 @@
 # atlifylabs/.github
 
-Organization-wide defaults, community health files, GitHub profile README, and reusable CI/CD workflows for **Atlify Labs** (`atlify.com`).
+Organization-wide defaults, community health files, GitHub profile README, and reusable CI/CD workflows for **Atlify** (`atlify.com`).
 
 ## Reusable Workflows (`@v1`)
 

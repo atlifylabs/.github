@@ -1,6 +1,6 @@
 # Security Policy
 
-Security, privacy, and cryptographic transparency are foundational to every project in Atlify Labs.
+Security, privacy, and cryptographic transparency are foundational to every project in Atlify.
 
 ## Reporting a Vulnerability
 

@@ -1,4 +1,4 @@
-# Contributing to Atlify Labs
+# Contributing to Atlify
 
 Thank you for helping build offline-first, open-source software for humans.
 
@@ -31,4 +31,4 @@ For local cross-repo development against sibling `sdk/` or `android/` checkouts,
 
 ## Licensing
 
-Unless a repository explicitly specifies otherwise (such as `hvisk` under `GPL-3.0`), all contributions to Atlify Labs repositories are licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
+Unless a repository explicitly specifies otherwise (such as `hvisk` under `GPL-3.0`), all contributions to Atlify repositories are licensed under the **Apache License, Version 2.0** (`Apache-2.0`).
