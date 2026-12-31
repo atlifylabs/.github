@@ -1,0 +1,73 @@
+name: Sync Mudita Forum Release
+
+on:
+  workflow_call:
+    inputs:
+      topic-id:
+        description: 'Mudita Forum topic ID for this Community App'
+        required: true
+        type: string
+      tag:
+        description: 'GitHub Release tag to sync (defaults to latest release)'
+        required: false
+        type: string
+        default: ''
+      script-path:
+        description: 'Path to update-forum-release.py inside the calling repository'
+        required: false
+        type: string
+        default: 'tools/update-forum-release.py'
+      dry-run:
+        description: 'Validate without modifying forum.mudita.com'
+        required: false
+        type: boolean
+        default: false
+      force-notes:
+        description: 'Replace existing release notes on the matching audit comment'
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      MUDITA_FORUM_USER_API_KEY:
+        required: false
+      MUDITA_FORUM_COOKIE:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Update Mudita Forum Listing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync GitHub Release to Mudita Forum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          TOPIC_ID: ${{ inputs.topic-id }}
+          SCRIPT_PATH: ${{ inputs.script-path }}
+          DRY_RUN: ${{ inputs.dry-run }}
+          FORCE_NOTES: ${{ inputs.force-notes }}
+          MUDITA_FORUM_USER_API_KEY: ${{ secrets.MUDITA_FORUM_USER_API_KEY }}
+          MUDITA_FORUM_COOKIE: ${{ secrets.MUDITA_FORUM_COOKIE }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" != "true" ] && [ -z "$MUDITA_FORUM_USER_API_KEY" ] && [ -z "$MUDITA_FORUM_COOKIE" ]; then
+            echo "Skipping Mudita Forum sync (no forum auth secret configured)."
+            exit 0
+          fi
+
+          TAG="${INPUT_TAG}"
+          if [ -z "$TAG" ]; then
+            TAG="$(gh release list --repo "${{ github.repository }}" --limit 1 --json tagName -q '.[0].tagName')"
+          fi
+          [ -n "$TAG" ] || { echo "No published release tag found." >&2; exit 1; }
+
+          ARGS=(--topic-id "$TOPIC_ID" --from-gh-release "$TAG" --gh-repo "${{ github.repository }}")
+          [ "$DRY_RUN" = "true" ] && ARGS+=(--dry-run)
+          [ "$FORCE_NOTES" = "true" ] && ARGS+=(--force-notes)
+
+          python3 "$SCRIPT_PATH" "${ARGS[@]}"

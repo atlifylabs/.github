@@ -1,0 +1,50 @@
+name: Privacy & Secret Hygiene
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Git ref to scan (defaults to triggering ref)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Secret & Privacy Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Scan tracked files for secrets, tokens, and host home paths
+        run: |
+          set -euo pipefail
+          FAIL=0
+
+          if git grep -nI -E 'atlify_(metrics|skriv|tavle|lytt|chess|hc|app|board)_[0-9a-f]{16,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY'; then
+            echo "::error::Potential secret, relay token, or private key detected in tracked files!"
+            FAIL=1
+          fi
+
+          if git grep -nI -E '/home/[a-zA-Z0-9._-]+/|/Users/[a-zA-Z0-9._-]+/' -- ':!*.md' ':!.github/**'; then
+            echo "::error::Hardcoded host home path detected in tracked source/config files!"
+            FAIL=1
+          fi
+
+          # Ensure prebuilt native libraries never embed relay tokens
+          while IFS= read -r -d '' so; do
+            if strings "$so" | grep -qE 'atlify_(metrics|skriv|tavle|lytt|chess|hc|app|board)_[0-9a-f]{16,}'; then
+              echo "::error::Embedded relay token detected inside tracked binary: $so"
+              FAIL=1
+            fi
+          done < <(git ls-files -z '*.so' '*.dylib' '*.dll')
+
+          if [ "$FAIL" -ne 0 ]; then
+            exit 1
+          fi
+          echo "Privacy & secret hygiene scan passed."

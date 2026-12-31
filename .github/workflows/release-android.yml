@@ -1,0 +1,161 @@
+name: Release Android (Gradle + Optional BoltFFI + mbx)
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.2.0)'
+        required: true
+        type: string
+      app-slug:
+        description: 'Lowercase app slug for APK filename (e.g. skriv, lytt, gnist, hvisk)'
+        required: true
+        type: string
+      android-dir:
+        description: 'Path to Gradle project directory (e.g. apps/android or .)'
+        required: false
+        type: string
+        default: 'apps/android'
+      apk-output-path:
+        description: 'Relative path inside android-dir to built release APK'
+        required: false
+        type: string
+        default: 'app/build/outputs/apk/release/app-release.apk'
+      gradle-task:
+        description: 'Gradle tasks to run'
+        required: false
+        type: string
+        default: 'testReleaseUnitTest assembleRelease'
+      keystore-password-prop:
+        description: 'Gradle property name for keystore password'
+        required: false
+        type: string
+        default: 'atlify.keystore.password'
+      boltffi-crate-dir:
+        description: 'Optional repo-relative path to BoltFFI crate (leave empty for pure Kotlin apps)'
+        required: false
+        type: string
+        default: ''
+      boltffi-version:
+        description: 'boltffi_cli version to install when boltffi-crate-dir is set'
+        required: false
+        type: string
+        default: '0.32.1'
+      ndk-version:
+        description: 'Android NDK version when building Rust FFI'
+        required: false
+        type: string
+        default: '27.1.12297006'
+      mbx-backend:
+        description: 'mr-boxington cache backend'
+        required: false
+        type: string
+        default: 'github'
+    secrets:
+      KEYSTORE_B64:
+        required: true
+      KEYSTORE_PASSWORD:
+        required: true
+      ATLIFY_RELAY_TOKEN:
+        required: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  android:
+    name: Android APK (arm64-v8a)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Rust & BoltFFI (when enabled)
+        if: inputs.boltffi-crate-dir != ''
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,x86_64-linux-android
+
+      - name: Setup mr-boxington (mbx) cache
+        if: inputs.boltffi-crate-dir != ''
+        uses: jdx/mr-boxington-action@v1
+        with:
+          backend: ${{ inputs.mbx-backend }}
+
+      - name: Install Android NDK & BoltFFI CLI
+        if: inputs.boltffi-crate-dir != ''
+        env:
+          NDK_VER: ${{ inputs.ndk-version }}
+          BOLTFFI_VER: ${{ inputs.boltffi-version }}
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;${NDK_VER}" "build-tools;34.0.0" "platforms;android-35" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VER}" >> "$GITHUB_ENV"
+          cargo install boltffi_cli --version "${BOLTFFI_VER}" --locked
+
+      - name: Build BoltFFI Android native libraries
+        if: inputs.boltffi-crate-dir != ''
+        env:
+          ATLIFY_RELAY_TOKEN: ${{ secrets.ATLIFY_RELAY_TOKEN }}
+          FFI_DIR: ${{ inputs.boltffi-crate-dir }}
+        run: |
+          set -euo pipefail
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build"
+          (cd "$FFI_DIR" && boltffi pack android --release)
+
+      - name: Build signed release APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          PROP_NAME: ${{ inputs.keystore-password-prop }}
+          ANDROID_DIR: ${{ inputs.android-dir }}
+          APK_REL: ${{ inputs.apk-output-path }}
+          GRADLE_TASK: ${{ inputs.gradle-task }}
+          TAG: ${{ inputs.tag }}
+          SLUG: ${{ inputs.app-slug }}
+        run: |
+          set -euo pipefail
+          VER="${TAG#v}"
+          echo "sdk.dir=$ANDROID_HOME" > "${ANDROID_DIR}/local.properties"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "${ANDROID_DIR}/release.keystore"
+          echo "${PROP_NAME}=${KEYSTORE_PASSWORD}" >> "${ANDROID_DIR}/local.properties"
+
+          (
+            cd "$ANDROID_DIR"
+            if [ -x ./gradlew ]; then
+              ./gradlew -PstrictReleaseSigning $GRADLE_TASK
+            else
+              gradle -PstrictReleaseSigning $GRADLE_TASK
+            fi
+          )
+
+          mkdir -p dist
+          APK_OUT="dist/${SLUG}-${VER}-android-arm64.apk"
+          cp "${ANDROID_DIR}/${APK_REL}" "$APK_OUT"
+
+          # Verify no local host home paths leaked into the APK
+          if unzip -p "$APK_OUT" | strings | grep -qE '/home/[a-zA-Z0-9._-]+/'; then
+            echo "::error::Host /home/ path leaked inside release APK!"
+            exit 1
+          fi
+
+      - name: Clean up signing materials
+        if: always()
+        env:
+          ANDROID_DIR: ${{ inputs.android-dir }}
+        run: rm -f "${ANDROID_DIR}/release.keystore" "${ANDROID_DIR}/local.properties"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release-bundle
+          path: dist/*.apk

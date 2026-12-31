@@ -1,0 +1,95 @@
+name: Rust CI (mbx)
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: 'GitHub Actions runner'
+        required: false
+        type: string
+        default: 'ubuntu-latest'
+      working-directory:
+        description: 'Directory containing Cargo.toml'
+        required: false
+        type: string
+        default: '.'
+      rust-targets:
+        description: 'Comma-separated Rust targets to install'
+        required: false
+        type: string
+        default: ''
+      install-linux-gpui-deps:
+        description: 'Install Linux Wayland/Vulkan/XKB/ALSA libraries for GPUI crates'
+        required: false
+        type: boolean
+        default: false
+      run-fmt:
+        description: 'Run cargo fmt --check'
+        required: false
+        type: boolean
+        default: true
+      run-clippy:
+        description: 'Run cargo clippy --workspace --all-targets -- -D warnings'
+        required: false
+        type: boolean
+        default: true
+      run-tests:
+        description: 'Run cargo test --workspace'
+        required: false
+        type: boolean
+        default: true
+      extra-test-args:
+        description: 'Additional arguments passed to cargo test'
+        required: false
+        type: string
+        default: ''
+      mbx-backend:
+        description: 'mr-boxington cache backend (github, remote, local)'
+        required: false
+        type: string
+        default: 'github'
+
+permissions:
+  contents: read
+
+jobs:
+  rust-ci:
+    name: Rust CI (${{ inputs.runs-on }})
+    runs-on: ${{ inputs.runs-on }}
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux GPUI system libraries
+        if: inputs.install-linux-gpui-deps && runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libxcb-render0-dev \
+            libxcb-shape0-dev libxcb-xfixes0-dev libwayland-dev libvulkan-dev \
+            libfontconfig1-dev libfreetype6-dev libasound2-dev libclang-dev pkg-config
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: ${{ inputs.rust-targets }}
+
+      - name: Setup mr-boxington (mbx) build cache
+        uses: jdx/mr-boxington-action@v1
+        with:
+          backend: ${{ inputs.mbx-backend }}
+
+      - name: Check formatting
+        if: inputs.run-fmt
+        run: mbx fmt --all -- --check
+
+      - name: Run Clippy
+        if: inputs.run-clippy
+        run: mbx clippy --workspace --all-targets -- -D warnings
+
+      - name: Run tests
+        if: inputs.run-tests
+        run: mbx test --workspace ${{ inputs.extra-test-args }}
