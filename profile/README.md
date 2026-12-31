@@ -6,11 +6,11 @@
 
 Calm, open-source software written in Rust for E-Ink phones, fast native desktops, mobile devices, and your own always-on home node over [Iroh](https://www.iroh.computer/).
 
-[atlify.com](https://atlify.com) · [Relay Status](https://status.atlify.com) · [Standards & RFCs](https://github.com/atlifylabs/standards) · [Roadmap](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)
+[atlify.com](https://atlify.com) · [Relay Status](https://atlify.com/status) · [Standards & RFCs](https://github.com/atlifylabs/standards) · [Roadmap](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)
 
-[![Atlify Relays](https://status.atlify.com/api/badge.svg)](https://status.atlify.com)
-[![US West](https://status.atlify.com/api/badge.svg?region=us-west-2)](https://status.atlify.com)
-[![EU Central](https://status.atlify.com/api/badge.svg?region=eu-central-1)](https://status.atlify.com)
+[![Atlify Relays](https://atlify.com/api/badge.svg)](https://atlify.com/status)
+[![US West](https://atlify.com/api/badge.svg?region=us-west-2)](https://atlify.com/status)
+[![EU Central](https://atlify.com/api/badge.svg?region=eu-central-1)](https://atlify.com/status)
 
 </div>
 
@@ -49,6 +49,6 @@ See the multi-wave roadmap (`kilde`, `ark`, `hvelv`, `brev`, `tid`, `folk`, `gli
 | **[sdk](https://github.com/atlifylabs/sdk)** | Shared Rust workspace (`atlify-net`, `atlify-identity`, `atlify-sync`, `atlify-gpui`, `atlify-updater`, `atlify-ffi`) | `Apache-2.0` |
 | **[android](https://github.com/atlifylabs/android)** | Shared Android Compose libraries (`:core`, `:runtime`, `:scanner`, `:eink-ui`, `:ui`) | `Apache-2.0` |
 | **[apple](https://github.com/atlifylabs/apple)** | Shared SwiftUI package (`AtlifyKit`) and BoltFFI XCFramework helpers | `Apache-2.0` |
-| **[relay](https://github.com/atlifylabs/relay)** | Self-hosted dual-region Iroh 1.7 QUIC relay cluster and public zero-PII status dashboard (`status.atlify.com`) | `Apache-2.0` |
+| **[relay](https://github.com/atlifylabs/relay)** | Self-hosted dual-region Iroh 1.7 QUIC relay cluster and Rust zero-inbound telemetry pusher ([atlify.com/status](https://atlify.com/status)) | `Apache-2.0` |
 | **[standards](https://github.com/atlifylabs/standards)** | Design specs (E-Ink, Desktop GPUI, Mobile, SolidJS Web), Protocol RFCs, versioning, branching, and agent workflow guides | `Apache-2.0` |
 | **[web](https://github.com/atlifylabs/web)** | Official website (`atlify.com`) built with SolidJS + Vite and RFC-0003 release router | `Apache-2.0` |
