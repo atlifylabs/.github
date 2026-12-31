@@ -2,7 +2,7 @@
 
 > **The interconnected OS for humans.** Calm, open-source software written in Rust for E-Ink phones, fast native desktops, mobile devices, and always-on home nodes over [Iroh](https://www.iroh.computer/).
 
-[atlify.com](https://atlify.com) · [Relay Status](https://atlify.com/status) · [Standards & RFCs](https://github.com/atlifylabs/standards) · [Roadmap](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)
+[atlify.com](https://atlify.com) · [x.com/atlify](https://x.com/atlify) · [Relay Status](https://atlify.com/status) · [Standards & RFCs](https://github.com/atlifylabs/standards) · [Roadmap](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)
 
 [![Atlify Relays](https://atlify.com/api/badge.svg)](https://atlify.com/status)
 [![US West](https://atlify.com/api/badge.svg?region=us-west-2)](https://atlify.com/status)
