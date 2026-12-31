@@ -2,9 +2,9 @@
 
 # Atlify Labs
 
-**Rewriting SaaS for humans.**
+**The interconnected OS for humans.**
 
-Open-source, offline-first, peer-to-peer software written in Rust — built for distraction-free E-Ink phones, fast native desktops, and modern mobile devices over the [Iroh](https://www.iroh.computer/) protocol.
+Calm, open-source software written in Rust for E-Ink phones, fast native desktops, mobile devices, and your own always-on home node over [Iroh](https://www.iroh.computer/).
 
 [atlify.com](https://atlify.com) · [Relay Status](https://status.atlify.com) · [Standards & RFCs](https://github.com/atlifylabs/standards) · [Roadmap](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)
 
@@ -18,26 +18,27 @@ Open-source, offline-first, peer-to-peer software written in Rust — built for 
 
 ## Principles
 
-- **Offline-first & local-first:** Your devices hold your data. Sync happens peer-to-peer over encrypted QUIC — never trapped in a proprietary cloud database.
-- **No accounts, no telemetry:** Zero sign-in walls, zero analytics, zero tracking pixels, zero server-side plaintext.
-- **Rust to the core:** Native 120 fps desktops (Zed GPUI), lean cross-platform mobile cores (BoltFFI), and distraction-free E-Ink interfaces (Mudita Mindful Design).
-- **Transparent & self-hostable:** Every app, library, protocol spec, and relay cluster is open source and builds cleanly from source.
+- **Offline-first:** Local SQLite, Loro CRDTs, and causal logs hold your data on your own devices.
+- **No accounts, no telemetry:** Zero sign-in walls, zero analytics, zero server-side plaintext.
+- **Iroh as the network:** Pair once by QR code so devices sync directly over encrypted QUIC, with an optional Local-only mode.
+- **Optional home node:** Run [Heim](https://github.com/atlifylabs/heim) on a Raspberry Pi or Lightsail instance so devices catch up while others sleep.
 
 ---
 
-## Products
+## Apps
 
-Human-facing Atlify apps carry short Norwegian names, paired with calm, plain-language interfaces:
+Human-facing Atlify apps carry short Norwegian names, paired with quiet, plain interfaces:
 
-| App | Meaning | What It Does | Status |
+| App | Meaning | What It Does | License |
 |---|---|---|---|
-| **[skriv](https://github.com/atlifylabs/skriv)** | *write* | Minimal E-Ink SMS & MMS paired peer-to-peer over Iroh to a native GPUI desktop client with live Loro CRDT draft sync | Showcase |
-| **[tavle](https://github.com/atlifylabs/tavle)** | *board* | Decentralized peer-to-peer workspace for humans and AI agents (causal-DAG sync, channels, threads, distributed task quorum) | Active |
-| **[lytt](https://github.com/atlifylabs/lytt)** | *listen* | Offline-first music and podcast player with Iroh peer-to-peer library & playback sync | Rewriting for Iroh |
-| **[gnist](https://github.com/atlifylabs/gnist)** | *spark* | Offline-first Bluetooth Low Energy Tesla phone key and E-Ink remote | Active |
-| **[hvisk](https://github.com/atlifylabs/hvisk)** | *whisper* | E-Ink Signal encrypted messaging client (`GPL-3.0`) | Active |
+| **[skriv](https://github.com/atlifylabs/skriv)** | *write* | Minimal E-Ink SMS & MMS paired directly to a native GPUI desktop client with live Loro draft handoff | `Apache-2.0` |
+| **[tavle](https://github.com/atlifylabs/tavle)** | *board* | Peer-to-peer workspace for humans and AI agents with channels, threads, tasks, and a scriptable CLI | `Apache-2.0` |
+| **[lytt](https://github.com/atlifylabs/lytt)** | *listen* | Cross-device music and podcast player for desktop and phone with synced queues, playlists, and playback handoff over Iroh | `Apache-2.0` |
+| **[heim](https://github.com/atlifylabs/heim)** | *home* | Always-on encrypted personal home node for Raspberry Pi or Lightsail storing blind replicas and blobs while your devices sleep | `Apache-2.0` |
+| **[gnist](https://github.com/atlifylabs/gnist)** | *spark* | Offline-first Bluetooth Low Energy Tesla phone key and E-Ink remote | `Apache-2.0` |
+| **[hvisk](https://github.com/atlifylabs/hvisk)** | *whisper* | Quiet monochrome E-Ink Signal client | `GPL-3.0` |
 
-See the full multi-wave SaaS-for-Humans vision (`kilde`, `ark`, `hvelv`, `brev`, `tid`, `folk`, `glimt`, `bil`) in **[standards/ROADMAP.md](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)**.
+See the multi-wave roadmap (`kilde`, `ark`, `hvelv`, `brev`, `tid`, `folk`, `glimt`, `bil`) in **[standards/ROADMAP.md](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md)**.
 
 ---
 
@@ -48,5 +49,6 @@ See the full multi-wave SaaS-for-Humans vision (`kilde`, `ark`, `hvelv`, `brev`,
 | **[sdk](https://github.com/atlifylabs/sdk)** | Shared Rust workspace (`atlify-net`, `atlify-identity`, `atlify-sync`, `atlify-gpui`, `atlify-updater`, `atlify-ffi`) | `Apache-2.0` |
 | **[android](https://github.com/atlifylabs/android)** | Shared Android Compose libraries (`:core`, `:runtime`, `:scanner`, `:eink-ui`, `:ui`) | `Apache-2.0` |
 | **[apple](https://github.com/atlifylabs/apple)** | Shared SwiftUI package (`AtlifyKit`) and BoltFFI XCFramework helpers | `Apache-2.0` |
-| **[relay](https://github.com/atlifylabs/relay)** | Self-hosted dual-region Iroh 1.7 QUIC relay cluster + zero-inbound telemetry dashboard (`status.atlify.com`) | `Apache-2.0` |
-| **[standards](https://github.com/atlifylabs/standards)** | Design specs (E-Ink, Desktop GPUI, Mobile), Protocol RFCs, versioning, branching, and agent workflow guides | `Apache-2.0` |
+| **[relay](https://github.com/atlifylabs/relay)** | Self-hosted dual-region Iroh 1.7 QUIC relay cluster and public zero-PII status dashboard (`status.atlify.com`) | `Apache-2.0` |
+| **[standards](https://github.com/atlifylabs/standards)** | Design specs (E-Ink, Desktop GPUI, Mobile, SolidJS Web), Protocol RFCs, versioning, branching, and agent workflow guides | `Apache-2.0` |
+| **[web](https://github.com/atlifylabs/web)** | Official website (`atlify.com`) built with SolidJS + Vite and RFC-0003 release router | `Apache-2.0` |
