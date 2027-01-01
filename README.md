@@ -1,4 +1,4 @@
-# atlifylabs/.github
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/atlify-dark.svg"><img src="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/atlify-light.svg" width="40" height="40" align="center" alt=""></picture> atlifylabs/.github
 
 Organization-wide defaults, community health files, GitHub profile README, and reusable CI/CD workflows for **Atlify** (`atlify.com`).
 
