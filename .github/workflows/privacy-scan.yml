@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       ref:
-        description: 'Git ref to scan (defaults to triggering ref)'
+        description: 'Scan a specific ref and its tip commit instead of the triggering range'
         required: false
         type: string
         default: ''
@@ -17,34 +17,37 @@ jobs:
     name: Secret & Privacy Hygiene
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the caller
+        uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: subject
 
-      - name: Scan tracked files for secrets, tokens, and host home paths
+      - name: Check out the reviewed scanner separately
+        uses: actions/checkout@v4
+        with:
+          repository: atlifylabs/standards
+          ref: 51418be831e9528f80bcb66006f4808a8e19a54a
+          path: policy
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Check tracked files, identities and commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+          REQUESTED_REF: ${{ inputs.ref }}
         run: |
           set -euo pipefail
-          FAIL=0
-
-          if git grep -nI -E 'atlify_(metrics|skriv|tavle|lytt|chess|hc|app|board)_[0-9a-f]{16,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY'; then
-            echo "::error::Potential secret, relay token, or private key detected in tracked files!"
-            FAIL=1
-          fi
-
-          if git grep -nI -E '/home/[a-zA-Z0-9._-]+/|/Users/[a-zA-Z0-9._-]+/' -- ':!*.md' ':!.github/**'; then
-            echo "::error::Hardcoded host home path detected in tracked source/config files!"
-            FAIL=1
-          fi
-
-          # Ensure prebuilt native libraries never embed relay tokens
-          while IFS= read -r -d '' so; do
-            if strings "$so" | grep -qE 'atlify_(metrics|skriv|tavle|lytt|chess|hc|app|board)_[0-9a-f]{16,}'; then
-              echo "::error::Embedded relay token detected inside tracked binary: $so"
-              FAIL=1
+          # PR runners check out a synthetic merge. Validate the actual
+          # proposed commits while also scanning the resulting working tree.
+          range='HEAD^!'
+          if [[ -z "$REQUESTED_REF" ]]; then
+            range="$TIP^!"
+            if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+              range="$BASE..$TIP"
             fi
-          done < <(git ls-files -z '*.so' '*.dylib' '*.dll')
-
-          if [ "$FAIL" -ne 0 ]; then
-            exit 1
           fi
-          echo "Privacy & secret hygiene scan passed."
+          policy/scripts/privacy-scan.sh subject --range "$range"

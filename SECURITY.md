@@ -15,9 +15,9 @@ Please include:
 
 We aim to acknowledge reports within 48 hours and coordinate a fix and disclosure timeline with you.
 
-## Security Commitments
+## Scope and verification
 
-- **End-to-end encryption:** Relays (`relay-*.atlify.com`) forward TLS 1.3 / QUIC encrypted traffic only and never store user payloads or collect PII.
-- **Verifiable releases:** Desktop releases are signed with version-bound `minisign` signatures (`latest.json.minisig` + `SHA256SUMS.txt.minisig`). Android releases publish reproducible SHA-256 checksums.
-- **Reproducible, path-stripped builds:** Official Rust and C/C++ builds strip local host paths (`--remap-path-prefix`, `-ffile-prefix-map`) and are scanned in CI for leaked tokens or secrets.
-- **No telemetry:** Atlify apps never phone home with device IDs, contact lists, or message metadata.
+- Iroh relays carry encrypted peer traffic. Operators can observe connection metadata and collect aggregate service metrics. Check [relay status](https://www.atlify.com/status) separately from application sync.
+- Heim stores bytes and metadata. Clients are responsible for encrypting data and keeping keys private. Treat all authorized peers on a node as a single trust group.
+- GitHub releases provide checksums. Signature formats and self-update support vary by application. Consult the product release notes and [release guide](https://github.com/atlifylabs/standards/blob/main/RELEASING.md) for the expected verification path. Keep the existing signing certificate or validated signing lineage on Android.
+- Remove credentials, pairing tickets, QR codes, addresses, contact details and local paths from reports. Use synthetic examples when demonstrating a logging problem.

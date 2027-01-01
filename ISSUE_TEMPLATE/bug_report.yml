@@ -2,6 +2,11 @@ name: Bug Report
 description: Report a bug or unexpected behavior
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports here are public. Report vulnerabilities privately through the repository Security tab.
+        Use demo data. Remove pairing tickets, QR codes, keys, device IDs, local paths and personal details from every attachment.
   - type: textarea
     id: summary
     attributes:

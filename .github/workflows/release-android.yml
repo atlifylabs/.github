@@ -71,6 +71,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag }}
+          persist-credentials: false
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -143,10 +144,17 @@ jobs:
           APK_OUT="dist/${SLUG}-${VER}-android-arm64.apk"
           cp "${ANDROID_DIR}/${APK_REL}" "$APK_OUT"
 
-          # Verify no local host home paths leaked into the APK
-          if unzip -p "$APK_OUT" | strings | grep -qE '/home/[a-zA-Z0-9._-]+/'; then
-            echo "::error::Host /home/ path leaked inside release APK!"
+          # Read the whole archive. Early termination can mask a match
+          # under pipefail, and a corrupt archive must also fail the job.
+          if unzip -p "$APK_OUT" | grep -aE '/(home|Users)/[a-zA-Z0-9._-]+/|[A-Za-z]:[\\/]+Users[\\/]+[^\\/]+[\\/]' >/dev/null; then
+            echo "::error::Host home path leaked inside release APK"
             exit 1
+          else
+            status=("${PIPESTATUS[@]}")
+            if (( status[0] != 0 || status[1] != 1 )); then
+              echo "::error::Could not inspect release APK"
+              exit 1
+            fi
           fi
 
       - name: Clean up signing materials
