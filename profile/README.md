@@ -19,14 +19,14 @@
 
 ## Applications and services
 
-| App | Meaning | Summary | Webpage | License |
-|---|---|---|---|---|
-| **[skriv](https://github.com/atlifylabs/skriv)** | Write | Minimal E-Ink SMS & MMS paired peer-to-peer to a native GPUI desktop client with live Loro draft sync | [atlify.com/skriv](https://atlify.com/skriv) | `Apache-2.0` |
-| **[tavle](https://github.com/atlifylabs/tavle)** | Board | Peer-to-peer collaboration workspace for humans and AI agents with channels, threads, tasks, and a CLI | [atlify.com/tavle](https://atlify.com/tavle) | `Apache-2.0` |
-| **[lytt](https://github.com/atlifylabs/lytt)** | Listen | Cross-device music and podcast player with synced queues, playlists, and playback handoff over Iroh | [atlify.com/lytt](https://atlify.com/lytt) | `Apache-2.0` |
-| **[heim](https://github.com/atlifylabs/heim)** | Home | Self-hosted storage for client-encrypted records and blobs on Raspberry Pi or Linux | [atlify.com/heim](https://atlify.com/heim) | `Apache-2.0` |
-| **[gnist](https://github.com/atlifylabs/gnist)** | Spark | Offline-first Bluetooth Low Energy Tesla phone key and E-Ink remote | [atlify.com/gnist](https://atlify.com/gnist) | `Apache-2.0` |
-| **[hvisk](https://github.com/atlifylabs/hvisk)** | Whisper | Quiet monochrome E-Ink Signal client (`GPL-3.0` due to upstream `libsignal` and `RingRTC`) | [atlify.com/hvisk](https://atlify.com/hvisk) | `GPL-3.0` |
+| App | Summary | Webpage | License |
+|---|---|---|---|
+| **[Skriv (Write)](https://github.com/atlifylabs/skriv)** | Minimal E-Ink SMS & MMS paired peer-to-peer to a native GPUI desktop client with live Loro draft sync | [atlify.com/skriv](https://atlify.com/skriv) | `Apache-2.0` |
+| **[Tavle (Board)](https://github.com/atlifylabs/tavle)** | Peer-to-peer collaboration workspace for humans and AI agents with channels, threads, tasks, and a CLI | [atlify.com/tavle](https://atlify.com/tavle) | `Apache-2.0` |
+| **[Lytt (Listen)](https://github.com/atlifylabs/lytt)** | Cross-device music and podcast player with synced queues, playlists, and playback handoff over Iroh | [atlify.com/lytt](https://atlify.com/lytt) | `Apache-2.0` |
+| **[Heim (Home)](https://github.com/atlifylabs/heim)** | Self-hosted storage for client-encrypted records and blobs on Raspberry Pi or Linux | [atlify.com/heim](https://atlify.com/heim) | `Apache-2.0` |
+| **[Gnist (Spark)](https://github.com/atlifylabs/gnist)** | Offline-first Bluetooth Low Energy Tesla phone key and E-Ink remote | [atlify.com/gnist](https://atlify.com/gnist) | `Apache-2.0` |
+| **[Hvisk (Whisper)](https://github.com/atlifylabs/hvisk)** | Quiet monochrome E-Ink Signal client (`GPL-3.0` due to upstream `libsignal` and `RingRTC`) | [atlify.com/hvisk](https://atlify.com/hvisk) | `GPL-3.0` |
 
 See the multi-wave roadmap (`kilde`, `ark`, `hvelv`, `brev`, `tid`, `folk`, `glimt`, `bil`) on [atlify.com](https://atlify.com/#roadmap) and in [`standards/ROADMAP.md`](https://github.com/atlifylabs/standards/blob/main/ROADMAP.md).
 
