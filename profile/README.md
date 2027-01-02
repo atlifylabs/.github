@@ -15,7 +15,7 @@
 - Keep work available offline on the device. Apps use local storage, event logs or CRDTs according to their needs.
 - Skriv, Lytt and Tavle can connect peers directly over encrypted QUIC. Relays carry encrypted traffic when a direct connection is unavailable. See the [relay dashboard](https://www.atlify.com/status) for aggregate service health.
 - Gnist uses local Bluetooth. Hvisk connects to Signal and requires a Signal account. SMS and MMS use the carrier network.
-- [Heim](https://github.com/atlifylabs/heim) provides a self-hosted replica server for encrypted records. Client integration is a roadmap item. Current phone and desktop apps use their own sync protocols.
+- [Heim](https://github.com/atlifylabs/heim) provides a self-hosted replica server for encrypted records. [Preview builds](https://github.com/atlifylabs/heim/blob/feat/atlify-home/clients/README.md) add home management on Android and Windows. Lytt, Skriv and Ark can leave encrypted changes for another device to pick up later. Direct sync stays available.
 
 ## Applications and services
 
